@@ -1,9 +1,31 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
+import { copyFileSync, cpSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'copy-assets',
+      apply: 'build',
+      writeBundle() {
+        copyFileSync(
+          resolve(__dirname, 'manifest.json'),
+          resolve(__dirname, 'dist/manifest.json')
+        );
+        cpSync(
+          resolve(__dirname, 'icons'),
+          resolve(__dirname, 'dist/icons'),
+          { recursive: true }
+        );
+      },
+    },
+  ],
   resolve: {
     alias: {
       '@rivex/types': resolve(__dirname, '../../packages/types/src'),
