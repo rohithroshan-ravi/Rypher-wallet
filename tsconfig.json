@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+
+    /* Path mapping for monorepo */
+    "baseUrl": ".",
+    "paths": {
+      "@rivex/types": ["./packages/types/src"],
+      "@rivex/ui": ["./packages/ui/src"],
+      "@rivex/chain": ["./packages/chain/src"],
+      "@rivex/crypto": ["./packages/crypto/src"],
+      "@rivex/portfolio": ["./packages/portfolio/src"]
+    }
+  },
+  "include": [],
+  "references": [
+    { "path": "./packages/types" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/chain" },
+    { "path": "./packages/crypto" },
+    { "path": "./packages/portfolio" },
+    { "path": "./apps/website" },
+    { "path": "./apps/extension" }
+  ]
+}

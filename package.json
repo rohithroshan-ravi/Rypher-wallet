@@ -1,0 +1,29 @@
+{
+  "name": "rivex-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade Web3 wallet with built-in portfolio tracker",
+  "packageManager": "pnpm@8.15.4",
+  "scripts": {
+    "dev:website": "pnpm -F @rivex/website dev",
+    "dev:extension": "pnpm -F @rivex/extension dev",
+    "dev:api": "cd apps/api && go run cmd/server/main.go",
+    "build:website": "pnpm -F @rivex/website build",
+    "build:extension": "pnpm -F @rivex/extension build",
+    "build:api": "cd apps/api && go build -o bin/server cmd/server/main.go",
+    "build:all": "pnpm -r build",
+    "type-check": "pnpm -r type-check",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "install:all": "pnpm install && cd apps/api && go mod download"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
