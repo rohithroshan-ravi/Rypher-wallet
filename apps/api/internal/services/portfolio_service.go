@@ -6,11 +6,11 @@ import (
 )
 
 type PortfolioService struct {
-	repo   *repository.SupabaseRepository
+	repo   *repository.MongoDBRepository
 	config *config.Config
 }
 
-func NewPortfolioService(repo *repository.SupabaseRepository, cfg *config.Config) *PortfolioService {
+func NewPortfolioService(repo *repository.MongoDBRepository, cfg *config.Config) *PortfolioService {
 	return &PortfolioService{
 		repo:   repo,
 		config: cfg,

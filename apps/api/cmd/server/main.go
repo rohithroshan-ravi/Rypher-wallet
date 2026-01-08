@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"log"
 	"os"
 
@@ -22,6 +23,13 @@ func main() {
 	// Initialize config
 	cfg := config.New()
 
+	// Initialize MongoDB repository
+	repo, err := repository.NewMongoDBRepository(cfg)
+	if err != nil {
+		log.Fatalf("Failed to initialize MongoDB repository: %v", err)
+	}
+	defer repo.Close(context.Background())
+
 	// Initialize Echo
 	e := echo.New()
 	e.HidePort = true
@@ -42,9 +50,6 @@ func main() {
 
 	// Rate limiting
 	e.Use(middleware.RateLimiter(middleware.NewRateLimiterMemoryStore(100)))
-
-	// Initialize repository
-	repo := repository.NewSupabaseRepository(cfg)
 
 	// Initialize services
 	txService := services.NewTransactionService(repo, cfg)
@@ -84,7 +89,8 @@ func main() {
 		port = "8080"
 	}
 
-	log.Printf("Starting Rivex API server on port %s", port)
+	log.Printf("Starting Rypher Wallet API server on port %s", port)
+	log.Printf("Connected to MongoDB: %s", cfg.MongoDBName)
 	if err := e.Start(":" + port); err != nil {
 		log.Fatalf("Failed to start server: %v", err)
 	}

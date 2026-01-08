@@ -7,11 +7,11 @@ import (
 )
 
 type TransactionService struct {
-	repo   *repository.SupabaseRepository
+	repo   *repository.MongoDBRepository
 	config *config.Config
 }
 
-func NewTransactionService(repo *repository.SupabaseRepository, cfg *config.Config) *TransactionService {
+func NewTransactionService(repo *repository.MongoDBRepository, cfg *config.Config) *TransactionService {
 	return &TransactionService{
 		repo:   repo,
 		config: cfg,
