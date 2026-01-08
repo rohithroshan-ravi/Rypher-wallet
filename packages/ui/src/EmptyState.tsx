@@ -23,7 +23,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       <h3 className="text-lg font-semibold text-gray-900 mb-2">{title}</h3>
       {description && <p className="text-gray-600 mb-4 max-w-md">{description}</p>}
       {action && (
-        <Button variant="primary" onClick={action.onClick}>
+        <Button variant="default" onClick={action.onClick}>
           {action.label}
         </Button>
       )}

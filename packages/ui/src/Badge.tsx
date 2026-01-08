@@ -1,42 +1,38 @@
-import React from 'react';
-import { clsx } from 'clsx';
+import * as React from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
 
-interface BadgeProps {
-  children: React.ReactNode;
-  variant?: 'success' | 'error' | 'warning' | 'info' | 'neutral';
-  size?: 'sm' | 'md';
-  className?: string;
+import { cn } from './utils';
+
+const badgeVariants = cva(
+  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+  {
+    variants: {
+      variant: {
+        default:
+          'border-green-600 bg-green-600/10 text-green-400 hover:bg-green-600/20',
+        secondary:
+          'border-orange-600 bg-orange-600/10 text-orange-400 hover:bg-orange-600/20',
+        destructive:
+          'border-red-600 bg-red-600/10 text-red-400 hover:bg-red-600/20',
+        outline: 'border-slate-700 text-slate-300',
+        success: 'border-green-600 bg-green-600/10 text-green-400 hover:bg-green-600/20',
+        warning: 'border-orange-600 bg-orange-600/10 text-orange-400 hover:bg-orange-600/20',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+    },
+  }
+);
+
+export interface BadgeProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof badgeVariants> {}
+
+function Badge({ className, variant, ...props }: BadgeProps) {
+  return (
+    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+  );
 }
 
-export const Badge: React.FC<BadgeProps> = ({
-  children,
-  variant = 'neutral',
-  size = 'md',
-  className,
-}) => {
-  const variants = {
-    success: 'bg-green-100 text-green-800',
-    error: 'bg-red-100 text-red-800',
-    warning: 'bg-yellow-100 text-yellow-800',
-    info: 'bg-blue-100 text-blue-800',
-    neutral: 'bg-gray-100 text-gray-800',
-  };
-
-  const sizes = {
-    sm: 'px-2 py-0.5 text-xs',
-    md: 'px-2.5 py-1 text-sm',
-  };
-
-  return (
-    <span
-      className={clsx(
-        'inline-flex items-center font-medium rounded-full',
-        variants[variant],
-        sizes[size],
-        className
-      )}
-    >
-      {children}
-    </span>
-  );
-};
+export { Badge, badgeVariants };

@@ -13,7 +13,6 @@ export const ImportWallet: React.FC = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
 
   const handleImport = async () => {
     setError('');
@@ -35,7 +34,6 @@ export const ImportWallet: React.FC = () => {
       return;
     }
 
-    setLoading(true);
 
     try {
       const response = await new Promise<any>((resolve) => {
@@ -61,9 +59,7 @@ export const ImportWallet: React.FC = () => {
       }
     } catch (err: any) {
       setError(err.message || 'Failed to import wallet');
-    } finally {
-      setLoading(false);
-    }
+    } 
   };
 
   return (
@@ -77,22 +73,21 @@ export const ImportWallet: React.FC = () => {
         </button>
       </div>
 
-      <Card padding="lg">
+      <Card >
         <h2 className="text-2xl font-bold mb-2">Import Wallet</h2>
         <p className="text-gray-600 mb-6">Restore your wallet using your seed phrase or private key</p>
 
         <div className="flex gap-2 mb-6">
           <Button
-            variant={importType === 'mnemonic' ? 'primary' : 'outline'}
+
             onClick={() => setImportType('mnemonic')}
-            fullWidth
+
           >
             Seed Phrase
           </Button>
           <Button
-            variant={importType === 'privateKey' ? 'primary' : 'outline'}
             onClick={() => setImportType('privateKey')}
-            fullWidth
+
           >
             Private Key
           </Button>
@@ -115,31 +110,27 @@ export const ImportWallet: React.FC = () => {
           ) : (
             <Input
               type="password"
-              label="Private Key"
               placeholder="0x..."
               value={privateKey}
               onChange={(e) => setPrivateKey(e.target.value)}
-              fullWidth
+
             />
           )}
 
           <Input
             type="password"
-            label="New Password"
             placeholder="Enter password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            helperText="This will be used to unlock your wallet"
-            fullWidth
+
           />
 
           <Input
             type="password"
-            label="Confirm Password"
             placeholder="Re-enter password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            fullWidth
+
           />
 
           {error && (
@@ -149,11 +140,9 @@ export const ImportWallet: React.FC = () => {
           )}
 
           <Button
-            variant="primary"
             size="lg"
-            fullWidth
+
             onClick={handleImport}
-            loading={loading}
           >
             Import Wallet
           </Button>

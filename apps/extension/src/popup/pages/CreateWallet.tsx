@@ -13,7 +13,6 @@ export const CreateWallet: React.FC = () => {
   const [mnemonic, setMnemonic] = useState('');
   const [mnemonicConfirmed, setMnemonicConfirmed] = useState(false);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
 
   const handleCreateWallet = async () => {
     setError('');
@@ -29,7 +28,6 @@ export const CreateWallet: React.FC = () => {
       return;
     }
 
-    setLoading(true);
 
     try {
       const response = await new Promise<any>((resolve) => {
@@ -50,9 +48,7 @@ export const CreateWallet: React.FC = () => {
       }
     } catch (err: any) {
       setError(err.message || 'Failed to create wallet');
-    } finally {
-      setLoading(false);
-    }
+    } 
   };
 
   const handleComplete = () => {
@@ -73,7 +69,7 @@ export const CreateWallet: React.FC = () => {
           </button>
         </div>
 
-        <Card padding="lg">
+        <Card >
           <h2 className="text-2xl font-bold mb-2">Create Password</h2>
           <p className="text-gray-600 mb-6">
             This password will be used to unlock your wallet locally. Never share it with anyone.
@@ -82,20 +78,16 @@ export const CreateWallet: React.FC = () => {
           <div className="space-y-4">
             <Input
               type="password"
-              label="Password"
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              fullWidth
             />
 
             <Input
               type="password"
-              label="Confirm Password"
               placeholder="Re-enter password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              fullWidth
             />
 
             {error && (
@@ -105,11 +97,8 @@ export const CreateWallet: React.FC = () => {
             )}
 
             <Button
-              variant="primary"
               size="lg"
-              fullWidth
               onClick={handleCreateWallet}
-              loading={loading}
             >
               Create Wallet
             </Button>
@@ -122,7 +111,7 @@ export const CreateWallet: React.FC = () => {
   if (step === 'mnemonic') {
     return (
       <div className="min-h-screen bg-gray-50 p-6">
-        <Card padding="lg">
+        <Card >
           <h2 className="text-2xl font-bold mb-2">Backup Seed Phrase</h2>
           <p className="text-gray-600 mb-4">
             Write down these 12 words in order and keep them safe. You'll need them to recover your
@@ -163,9 +152,7 @@ export const CreateWallet: React.FC = () => {
           </div>
 
           <Button
-            variant="primary"
             size="lg"
-            fullWidth
             onClick={handleComplete}
             disabled={!mnemonicConfirmed}
           >
