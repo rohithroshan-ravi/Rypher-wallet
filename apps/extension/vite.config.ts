@@ -39,7 +39,7 @@ export default defineConfig({
     outDir: 'dist',
     rollupOptions: {
       input: {
-        popup: resolve(__dirname, 'index.html'),
+        sidepanel: resolve(__dirname, 'sidepanel.html'),
         background: resolve(__dirname, 'src/background/service-worker.ts'),
         injector: resolve(__dirname, 'src/content/injector.ts'),
         provider: resolve(__dirname, 'src/content/provider.ts'),

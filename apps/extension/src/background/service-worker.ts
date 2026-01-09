@@ -27,7 +27,13 @@ import {
   signMessage,
 } from '@rivex/crypto';
 
-console.log('Rivex Wallet background service worker started');
+
+// Open side panel when extension icon is clicked
+chrome.action.onClicked.addListener(async (tab) => {
+  if (tab.id) {
+    await chrome.sidePanel.open({ tabId: tab.id });
+  }
+});
 
 // In-memory state (cleared on lock)
 interface BackgroundState {
